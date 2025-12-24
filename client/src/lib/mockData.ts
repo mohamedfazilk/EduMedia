@@ -1,76 +1,105 @@
-import tacoImg from "@assets/stock_images/delicious_street_foo_8c6700bb.jpg";
-import cafeImg from "@assets/stock_images/cozy_cafe_latte_art__58ff7d12.jpg";
-import burgerImg from "@assets/stock_images/gourmet_burger_and_f_48a0ef97.jpg";
-import bowlImg from "@assets/stock_images/healthy_buddha_bowl__a3c53cae.jpg";
-
-export const CATEGORIES = [
-  { id: "all", label: "All", icon: "restaurant" },
-  { id: "street", label: "Street Food", icon: "kebab_dining" },
-  { id: "cafe", label: "Cafe", icon: "coffee" },
-  { id: "restaurant", label: "Restaurant", icon: "dinner_dining" },
-  { id: "veg", label: "Veg", icon: "eco" },
-];
-
-export const FOOD_SPOTS = [
+export const COLLEGES = [
   {
     id: "1",
-    name: "Taco Street Corner",
-    image: tacoImg,
-    rating: 4.8,
-    reviews: 124,
-    distance: "0.5 km",
-    category: "Street Food",
-    tags: ["Spicy", "Quick Bite", "Cheap"],
-    popularDish: "Spicy Beef Tacos",
-    description: "The best authentic street tacos in the city. Freshly made tortillas and fiery salsas.",
-    isVeg: false,
-    location: "Downtown Market, St. 4",
-    coordinates: { lat: 40.7128, lng: -74.0060 }
+    name: "MIT",
+    logo: "🎓",
+    color: "from-blue-600 to-blue-400",
+    ranking: "1st",
+    students: "1,024"
   },
   {
     id: "2",
-    name: "Bean & Leaf Cafe",
-    image: cafeImg,
-    rating: 4.5,
-    reviews: 89,
-    distance: "1.2 km",
-    category: "Cafe",
-    tags: ["Cozy", "WiFi", "Pastries"],
-    popularDish: "Caramel Latte",
-    description: "A cozy spot for digital nomads and coffee lovers. Try our signature almond croissants.",
-    isVeg: true,
-    location: "Greenwood Avenue, Block B",
-    coordinates: { lat: 40.7138, lng: -74.0070 }
+    name: "Stanford",
+    logo: "⭐",
+    color: "from-red-600 to-red-400",
+    ranking: "2nd",
+    students: "856"
   },
   {
     id: "3",
-    name: "The Gourmet Burger",
-    image: burgerImg,
-    rating: 4.2,
-    reviews: 210,
-    distance: "2.5 km",
-    category: "Restaurant",
-    tags: ["Premium", "Outdoor Seating"],
-    popularDish: "Truffle Mushroom Burger",
-    description: "Experience the art of burger making with our premium wagyu beef patties.",
-    isVeg: false,
-    location: "Westside Mall, Floor 2",
-    coordinates: { lat: 40.7148, lng: -74.0080 }
+    name: "Harvard",
+    logo: "🏛️",
+    color: "from-purple-600 to-purple-400",
+    ranking: "3rd",
+    students: "742"
   },
   {
     id: "4",
-    name: "Green Bowl Hub",
-    image: bowlImg,
-    rating: 4.9,
-    reviews: 56,
-    distance: "0.8 km",
-    category: "Veg",
-    tags: ["Healthy", "Organic", "Vegan"],
-    popularDish: "Quinoa Buddha Bowl",
-    description: "Nutritious and delicious plant-based meals that fuel your body.",
-    isVeg: true,
-    location: "Fitness District, Lane 7",
-    coordinates: { lat: 40.7158, lng: -74.0090 }
+    name: "Berkeley",
+    logo: "🌲",
+    color: "from-yellow-600 to-yellow-400",
+    ranking: "4th",
+    students: "634"
+  }
+];
+
+export const COURSES = [
+  {
+    id: "1",
+    name: "Computer Science",
+    description: "Master programming, algorithms, and software development with industry experts.",
+    college: "MIT",
+    duration: "4 years",
+    students: "2,400",
+    image: "💻",
+    color: "from-blue-500 to-cyan-500",
+    rating: 4.9
+  },
+  {
+    id: "2",
+    name: "Business Administration",
+    description: "Develop leadership skills and business acumen for the modern corporate world.",
+    college: "Stanford",
+    duration: "2 years",
+    students: "1,850",
+    image: "📊",
+    color: "from-purple-500 to-pink-500",
+    rating: 4.8
+  },
+  {
+    id: "3",
+    name: "Mechanical Engineering",
+    description: "Learn to design and build innovative machines and systems.",
+    college: "MIT",
+    duration: "4 years",
+    students: "1,200",
+    image: "⚙️",
+    color: "from-orange-500 to-red-500",
+    rating: 4.7
+  },
+  {
+    id: "4",
+    name: "Data Science",
+    description: "Unlock insights from data with cutting-edge analytics and AI techniques.",
+    college: "Stanford",
+    duration: "1 year",
+    students: "3,100",
+    image: "📈",
+    color: "from-green-500 to-emerald-500",
+    rating: 4.9
+  }
+];
+
+export const ACHIEVEMENTS = [
+  {
+    number: "15K+",
+    label: "Students Onboarded",
+    icon: "👨‍🎓"
+  },
+  {
+    number: "200+",
+    label: "Courses Available",
+    icon: "📚"
+  },
+  {
+    number: "50+",
+    label: "Top Colleges",
+    icon: "🎓"
+  },
+  {
+    number: "92%",
+    label: "Success Rate",
+    icon: "✅"
   }
 ];
 
@@ -80,15 +109,19 @@ export const REVIEWS = [
     user: "Alex M.",
     avatar: "https://i.pravatar.cc/150?u=1",
     rating: 5,
-    text: "Absolutely loved the vibe! The food was served hot and the staff was super friendly.",
-    date: "2 days ago"
+    text: "Got admission to MIT with their platform's help. Great support throughout!",
+    date: "2 weeks ago"
   },
   {
     id: 2,
     user: "Sarah K.",
     avatar: "https://i.pravatar.cc/150?u=2",
-    rating: 4,
-    text: "Great taste, but the waiting time was a bit long on weekends.",
-    date: "1 week ago"
+    rating: 5,
+    text: "Easiest application process ever. Received 3 offers in just 2 months!",
+    date: "1 month ago"
   }
 ];
+
+export const CATEGORIES = [];
+export const FOOD_SPOTS = [];
+export const SPLASH_ITEMS = [];

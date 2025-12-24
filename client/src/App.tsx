@@ -6,20 +6,14 @@ import MobileShell from "@/components/layout/MobileShell";
 
 import Splash from "@/pages/Splash";
 import Home from "@/pages/Home";
-import SpotDetail from "@/pages/SpotDetail";
-import Search from "@/pages/Search";
-import Profile from "@/pages/Profile";
+import Courses from "@/pages/Courses";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Splash} />
-      <Route path="/home" component={Home} />
-      <Route path="/search" component={Search} />
-      <Route path="/saved" component={Search} /> {/* Reuse search for now as saved list mockup */}
-      <Route path="/profile" component={Profile} />
-      <Route path="/spot/:id" component={SpotDetail} />
+      <Route path="/" component={Home} />
+      <Route path="/courses" component={Courses} />
       <Route component={NotFound} />
     </Switch>
   );

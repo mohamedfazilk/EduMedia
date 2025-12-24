@@ -1,109 +1,200 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { Search, MapPin, Star, Heart } from "lucide-react";
+import { ArrowRight, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
-import { CATEGORIES, FOOD_SPOTS } from "@/lib/mockData";
-import { cn } from "@/lib/utils";
+import { COLLEGES, COURSES, ACHIEVEMENTS } from "@/lib/mockData";
+import { Button } from "@/components/ui/button";
+import EnquiryForm from "@/components/EnquiryForm";
 
 export default function Home() {
-  const [activeCategory, setActiveCategory] = useState("all");
-
-  const filteredSpots = activeCategory === "all" 
-    ? FOOD_SPOTS 
-    : FOOD_SPOTS.filter(spot => spot.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === 'veg' && spot.isVeg));
+  const [showEnquiry, setShowEnquiry] = useState(false);
 
   return (
-    <div className="pb-24">
-      {/* Header */}
-      <header className="px-6 pt-12 pb-4 bg-white sticky top-0 z-30 shadow-sm/50">
-        <div className="flex items-center gap-2 text-muted-foreground mb-4">
-          <MapPin size={16} className="text-primary" />
-          <span className="text-sm font-medium">New York, USA</span>
-          <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold ml-auto">Near You</span>
-        </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-purple-600/5 to-pink-600/5" />
         
-        <h1 className="text-2xl font-bold text-foreground mb-4 w-2/3 leading-tight">
-          What are you craving <span className="text-primary">today?</span>
-        </h1>
-
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={20} />
-          <input 
-            type="text" 
-            placeholder="Search food, place, or dish" 
-            className="w-full h-12 pl-12 pr-4 bg-muted/50 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-muted-foreground/70"
-          />
-        </div>
-      </header>
-
-      {/* Categories */}
-      <div className="mt-6 pl-6 overflow-x-auto no-scrollbar flex gap-3 pb-2">
-        {CATEGORIES.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id)}
-            className={cn(
-              "flex items-center gap-2 px-4 py-2.5 rounded-full whitespace-nowrap text-sm font-semibold transition-all border",
-              activeCategory === cat.id 
-                ? "bg-primary text-white border-primary shadow-lg shadow-primary/25" 
-                : "bg-white text-muted-foreground border-border hover:bg-muted/50"
-            )}
+        <div className="relative pt-12 pb-16 px-6 max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
           >
-            {/* Using Material Symbols for category icons if desired, or just text */}
-            <span>{cat.label}</span>
-          </button>
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">
+              Your Path to <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Top Universities</span>
+            </h1>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+              Connect with 50+ leading colleges, explore 200+ courses, and start your journey with expert guidance.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => setShowEnquiry(true)}
+                className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-6 text-base font-semibold rounded-xl hover:shadow-lg transition-all"
+                data-testid="button-apply-now"
+              >
+                Apply Now <ArrowRight size={20} className="ml-2" />
+              </Button>
+              <Link href="/courses">
+                <a className="flex items-center justify-center px-8 py-6 border-2 border-gray-300 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-all"
+                   data-testid="link-explore-courses">
+                  Explore Courses
+                </a>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Achievements Section */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 px-6 py-12 max-w-4xl mx-auto">
+        {ACHIEVEMENTS.map((achievement, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: idx * 0.1 }}
+            className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-200 hover:shadow-md transition-all"
+            data-testid={`achievement-${idx}`}
+          >
+            <div className="text-3xl mb-2">{achievement.icon}</div>
+            <div className="text-2xl font-bold text-gray-900">{achievement.number}</div>
+            <div className="text-sm text-gray-600">{achievement.label}</div>
+          </motion.div>
         ))}
       </div>
 
-      {/* Popular Section */}
-      <div className="mt-8 px-6">
-        <div className="flex justify-between items-end mb-4">
-          <h2 className="text-lg font-bold">Popular Nearby</h2>
-          <Link href="/search"><a className="text-primary text-sm font-semibold">See All</a></Link>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          {filteredSpots.map((spot) => (
-            <Link key={spot.id} href={`/spot/${spot.id}`}>
-              <motion.div 
-                whileTap={{ scale: 0.98 }}
-                className="group bg-white rounded-3xl p-3 shadow-sm border border-border/50 hover:shadow-md transition-all relative overflow-hidden"
-              >
-                <div className="relative h-48 w-full rounded-2xl overflow-hidden">
-                  <img src={spot.image} alt={spot.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm p-2 rounded-full shadow-sm text-muted-foreground">
-                    <Heart size={18} />
-                  </div>
-                  <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-foreground flex items-center gap-1 shadow-sm">
-                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                    Open Now
-                  </div>
+      {/* Top Colleges Section */}
+      <div className="px-6 py-12 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold mb-2 text-gray-900">Top Colleges</h2>
+        <p className="text-gray-600 mb-8">Partner with India's leading educational institutions</p>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {COLLEGES.map((college, idx) => (
+            <motion.div
+              key={college.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              className={`bg-gradient-to-br ${college.color} rounded-2xl p-8 text-white shadow-lg hover:shadow-xl transition-all transform hover:scale-105`}
+              data-testid={`college-card-${college.id}`}
+            >
+              <div className="text-5xl mb-4">{college.logo}</div>
+              <h3 className="text-2xl font-bold mb-2">{college.name}</h3>
+              <div className="flex justify-between items-end">
+                <div className="text-sm opacity-90">
+                  <div className="mb-1">Ranking: {college.ranking}</div>
+                  <div>{college.students} Students</div>
                 </div>
-
-                <div className="pt-4 px-2 pb-2">
-                  <div className="flex justify-between items-start mb-1">
-                    <h3 className="text-lg font-bold text-foreground line-clamp-1">{spot.name}</h3>
-                    <div className="flex items-center gap-1 bg-yellow-400/20 px-2 py-0.5 rounded-lg">
-                      <Star size={14} className="text-yellow-600 fill-yellow-600" />
-                      <span className="text-xs font-bold text-yellow-800">{spot.rating}</span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-muted-foreground text-xs mb-3 flex items-center gap-2">
-                    <span>{spot.distance}</span> • <span>{spot.category}</span>
-                  </p>
-
-                  <div className="flex items-center gap-2">
-                     <span className="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-1 rounded-md">
-                        {spot.popularDish}
-                     </span>
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
+                <ArrowRight size={24} />
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
+
+      {/* Featured Courses Section */}
+      <div className="px-6 py-12 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold mb-2 text-gray-900">Featured Courses</h2>
+        <p className="text-gray-600 mb-8">Popular programs trending with students right now</p>
+        
+        <div className="grid grid-cols-1 gap-6">
+          {COURSES.slice(0, 3).map((course, idx) => (
+            <motion.div
+              key={course.id}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              className="bg-white rounded-2xl p-6 border border-gray-200 hover:shadow-lg transition-all group cursor-pointer"
+              data-testid={`course-card-${course.id}`}
+            >
+              <div className="flex items-start gap-4">
+                <div className={`text-4xl bg-gradient-to-br ${course.color} bg-clip-text text-transparent`}>
+                  {course.image}
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-start justify-between mb-2">
+                    <div>
+                      <h3 className="text-xl font-bold text-gray-900">{course.name}</h3>
+                      <p className="text-sm text-gray-600">{course.college}</p>
+                    </div>
+                    <div className="text-lg font-bold text-yellow-500">★ {course.rating}</div>
+                  </div>
+                  <p className="text-gray-600 text-sm mb-4">{course.description}</p>
+                  <div className="flex gap-4 text-sm text-gray-600 mb-4">
+                    <span>⏱️ {course.duration}</span>
+                    <span>👥 {course.students} Students</span>
+                  </div>
+                  <button 
+                    onClick={() => setShowEnquiry(true)}
+                    className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors group-hover:translate-x-1 transform duration-300"
+                    data-testid={`button-apply-course-${course.id}`}
+                  >
+                    Apply Now <ArrowRight size={16} className="ml-2" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="text-center mt-8">
+          <Link href="/courses">
+            <a className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 text-lg"
+               data-testid="link-view-all-courses">
+              View All Courses <ArrowRight size={20} className="ml-2" />
+            </a>
+          </Link>
+        </div>
+      </div>
+
+      {/* Trust Section */}
+      <div className="px-6 py-12 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold mb-8 text-gray-900 text-center">Why Students Trust Us</h2>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {[
+            { title: "Simple Process", desc: "Quick enquiry form, instant updates" },
+            { title: "Expert Support", desc: "Dedicated counselors for guidance" },
+            { title: "Best Results", desc: "92% admission success rate" }
+          ].map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              className="bg-white rounded-xl p-6 text-center border border-gray-200"
+              data-testid={`trust-item-${idx}`}
+            >
+              <CheckCircle className="w-10 h-10 text-green-500 mx-auto mb-4" />
+              <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
+              <p className="text-gray-600 text-sm">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* CTA Section */}
+      <div className="px-6 py-16 max-w-4xl mx-auto text-center">
+        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-white">
+          <h2 className="text-3xl font-bold mb-4">Ready to Start Your Journey?</h2>
+          <p className="text-lg opacity-90 mb-8">Join 15,000+ students who found their perfect college through us.</p>
+          <Button 
+            onClick={() => setShowEnquiry(true)}
+            className="bg-white text-blue-600 px-8 py-6 text-base font-semibold rounded-xl hover:bg-gray-100 transition-all"
+            data-testid="button-cta-apply"
+          >
+            Submit Enquiry <ArrowRight size={20} className="ml-2" />
+          </Button>
+        </div>
+      </div>
+
+      {/* Enquiry Form Modal */}
+      {showEnquiry && (
+        <EnquiryForm onClose={() => setShowEnquiry(false)} />
+      )}
     </div>
   );
 }
