@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { COLLEGES, COURSES, ACHIEVEMENTS } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
+import Navigation from "@/components/Navigation";
 import EnquiryForm from "@/components/EnquiryForm";
 
 export default function Home() {
@@ -11,6 +12,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+      <Navigation onApplyClick={() => setShowEnquiry(true)} />
+
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-purple-600/5 to-pink-600/5" />
@@ -78,17 +81,27 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
-              className={`bg-gradient-to-br ${college.color} rounded-2xl p-8 text-white shadow-lg hover:shadow-xl transition-all transform hover:scale-105`}
+              className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:scale-105 group cursor-pointer"
               data-testid={`college-card-${college.id}`}
             >
-              <div className="text-5xl mb-4">{college.logo}</div>
-              <h3 className="text-2xl font-bold mb-2">{college.name}</h3>
-              <div className="flex justify-between items-end">
-                <div className="text-sm opacity-90">
-                  <div className="mb-1">Ranking: {college.ranking}</div>
-                  <div>{college.students} Students</div>
+              <div className="relative h-48 overflow-hidden">
+                <img 
+                  src={college.image} 
+                  alt={college.name}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              </div>
+              
+              <div className="p-6 relative z-10">
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">{college.name}</h3>
+                <div className="flex justify-between items-end">
+                  <div className="text-sm text-gray-600">
+                    <div className="mb-1">Ranking: {college.ranking}</div>
+                    <div>{college.students} Students</div>
+                  </div>
+                  <ArrowRight size={24} className="text-blue-600" />
                 </div>
-                <ArrowRight size={24} />
               </div>
             </motion.div>
           ))}

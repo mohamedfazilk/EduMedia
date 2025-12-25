@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Star, Clock, Users, ArrowRight, Filter } from "lucide-react";
 import { COURSES } from "@/lib/mockData";
 import { Button } from "@/components/ui/button";
+import Navigation from "@/components/Navigation";
 import EnquiryForm from "@/components/EnquiryForm";
 
 export default function Courses() {
@@ -16,6 +17,8 @@ export default function Courses() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+      <Navigation onApplyClick={() => setShowEnquiry(true)} />
+
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-12 px-6">
         <div className="max-w-4xl mx-auto">

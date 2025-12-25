@@ -1,33 +1,34 @@
+import mitImg from "@assets/stock_images/mit_campus_building__f08e3166.jpg";
+import stanfordImg from "@assets/stock_images/stanford_university__7a61b7ca.jpg";
+import harvardImg from "@assets/stock_images/harvard_university_h_2e6ca2ff.jpg";
+import berkeleyImg from "@assets/stock_images/uc_berkeley_campus_b_3ed87949.jpg";
+
 export const COLLEGES = [
   {
     id: "1",
     name: "MIT",
-    logo: "🎓",
-    color: "from-blue-600 to-blue-400",
+    image: mitImg,
     ranking: "1st",
     students: "1,024"
   },
   {
     id: "2",
     name: "Stanford",
-    logo: "⭐",
-    color: "from-red-600 to-red-400",
+    image: stanfordImg,
     ranking: "2nd",
     students: "856"
   },
   {
     id: "3",
     name: "Harvard",
-    logo: "🏛️",
-    color: "from-purple-600 to-purple-400",
+    image: harvardImg,
     ranking: "3rd",
     students: "742"
   },
   {
     id: "4",
     name: "Berkeley",
-    logo: "🌲",
-    color: "from-yellow-600 to-yellow-400",
+    image: berkeleyImg,
     ranking: "4th",
     students: "634"
   }
