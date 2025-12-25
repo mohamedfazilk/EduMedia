@@ -1,58 +1,48 @@
-import { Link, useLocation } from "wouter";
-import { Home, Search, Heart, User, MapPin } from "lucide-react";
-import { cn } from "@/lib/utils";
-
 export default function MobileShell({ children }: { children: React.ReactNode }) {
-  const [location] = useLocation();
-
-  // Hide nav on splash screen or detail screen if desired
-  const hideNav = location === "/" || location.startsWith("/spot/");
-
   return (
-    <div className="min-h-screen bg-neutral-100 flex justify-center">
-      <div className="w-full max-w-[480px] bg-background min-h-screen shadow-2xl relative flex flex-col overflow-hidden">
-        {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto pb-20 no-scrollbar">
-          {children}
-        </main>
-
-        {/* Bottom Navigation */}
-        {!hideNav && (
-          <nav className="fixed bottom-0 left-0 right-0 z-50 flex justify-center pointer-events-none">
-            <div className="w-full max-w-[480px] bg-white border-t border-border px-6 py-3 flex justify-between items-center pointer-events-auto pb-safe">
-              <Link href="/home">
-                <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/home" ? "text-primary" : "text-muted-foreground")}>
-                  <Home size={24} strokeWidth={location === "/home" ? 2.5 : 2} />
-                  <span className="text-[10px] font-medium">Home</span>
-                </a>
-              </Link>
-              
-              <Link href="/search">
-                <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/search" ? "text-primary" : "text-muted-foreground")}>
-                  <Search size={24} strokeWidth={location === "/search" ? 2.5 : 2} />
-                  <span className="text-[10px] font-medium">Search</span>
-                </a>
-              </Link>
-
-              {/* Floating Action Button Style for Center? Or just standard. Let's do standard for now but maybe elevated. */}
-              
-              <Link href="/saved">
-                <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/saved" ? "text-primary" : "text-muted-foreground")}>
-                  <Heart size={24} strokeWidth={location === "/saved" ? 2.5 : 2} />
-                  <span className="text-[10px] font-medium">Saved</span>
-                </a>
-              </Link>
-
-              <Link href="/profile">
-                <a className={cn("flex flex-col items-center gap-1 transition-colors", location === "/profile" ? "text-primary" : "text-muted-foreground")}>
-                  <User size={24} strokeWidth={location === "/profile" ? 2.5 : 2} />
-                  <span className="text-[10px] font-medium">Profile</span>
-                </a>
-              </Link>
+    <div className="min-h-screen bg-white flex flex-col">
+      <main className="flex-1 w-full">
+        {children}
+      </main>
+      
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white mt-20">
+        <div className="max-w-6xl mx-auto px-6 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4">EduConnect</h3>
+              <p className="text-gray-400">Connecting students with their dream colleges.</p>
             </div>
-          </nav>
-        )}
-      </div>
+            <div>
+              <h4 className="font-semibold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="/" className="hover:text-white transition">Home</a></li>
+                <li><a href="/courses" className="hover:text-white transition">Courses</a></li>
+                <li><a href="/contact" className="hover:text-white transition">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Support</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition">FAQ</a></li>
+                <li><a href="#" className="hover:text-white transition">Terms</a></li>
+                <li><a href="#" className="hover:text-white transition">Privacy</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Contact</h4>
+              <p className="text-gray-400 text-sm">
+                <div>📧 support@educonnect.com</div>
+                <div>📱 +91 9876543210</div>
+              </p>
+            </div>
+          </div>
+          
+          <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 EduConnect. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
