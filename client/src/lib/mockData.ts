@@ -2,6 +2,7 @@ import mitImg from "@assets/stock_images/mit_campus_building__f08e3166.jpg";
 import stanfordImg from "@assets/stock_images/stanford_university__7a61b7ca.jpg";
 import harvardImg from "@assets/stock_images/harvard_university_h_2e6ca2ff.jpg";
 import berkeleyImg from "@assets/stock_images/uc_berkeley_campus_b_3ed87949.jpg";
+import heroBgImg from "@assets/stock_images/modern_university_ca_6a91d798.jpg";
 
 export const COLLEGES = [
   {
@@ -43,7 +44,7 @@ export const COURSES = [
     duration: "4 years",
     students: "2,400",
     image: "💻",
-    color: "from-blue-500 to-cyan-500",
+    color: "from-teal-500 to-cyan-500",
     rating: 4.9
   },
   {
@@ -54,7 +55,7 @@ export const COURSES = [
     duration: "2 years",
     students: "1,850",
     image: "📊",
-    color: "from-purple-500 to-pink-500",
+    color: "from-amber-500 to-orange-500",
     rating: 4.8
   },
   {
@@ -65,7 +66,7 @@ export const COURSES = [
     duration: "4 years",
     students: "1,200",
     image: "⚙️",
-    color: "from-orange-500 to-red-500",
+    color: "from-slate-600 to-slate-500",
     rating: 4.7
   },
   {
@@ -76,7 +77,7 @@ export const COURSES = [
     duration: "1 year",
     students: "3,100",
     image: "📈",
-    color: "from-green-500 to-emerald-500",
+    color: "from-teal-600 to-teal-500",
     rating: 4.9
   }
 ];
@@ -122,6 +123,8 @@ export const REVIEWS = [
     date: "1 month ago"
   }
 ];
+
+export const HERO_BG = heroBgImg;
 
 export const CATEGORIES = [];
 export const FOOD_SPOTS = [];
